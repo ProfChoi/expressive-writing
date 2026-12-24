@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>마음편지 · 나를 위한 편지 쓰기</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#192d48;font:16px/1.7 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.035em;word-break:keep-all;overflow-wrap:anywhere}button,input,textarea{font:inherit;color:inherit;letter-spacing:inherit}button,summary{cursor:pointer}button{border:none;background:none;padding:10px 14px;font-weight:600;font-size:15px;border-radius:12px}button:hover{background:#eff5fc;color:#245fb9}button:disabled{opacity:.55}header,main,footer{max-width:1100px;width:89%;margin:auto}header,nav,.row,.brand,footer,.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,footer,.row{justify-content:space-between}header{height:86px}.brand{padding:0;font-size:22px;font-weight:800;gap:9px;letter-spacing:-.06em}nav{gap:4px;color:#52637b}svg{vertical-align:middle}header svg,button svg,small svg{margin-right:5px}.brand svg{margin:0}.line{border-bottom:1px solid #e9eef4}
+.hero{display:grid;grid-template-columns:52% 48%;align-items:center;padding:62px 0 65px}.art{width:100%;display:block}.tag{color:#306ac3;font-size:14px;font-weight:bold;letter-spacing:.025em}h1,h2,h3,p{margin:0}h1{font-size:clamp(37px,4.2vw,58px);line-height:1.32;letter-spacing:-.069em;margin:14px 0 22px;font-weight:750}em{font-style:normal;color:#336ed2}p{color:#53647a;line-height:1.8}.hero p{font-size:18px}.primary{background:#2e68ce;color:white;padding:13px 23px;box-shadow:0 5px 13px #285db41b}.primary:hover{background:#1c51af;color:white}.hero .primary{margin:30px 0 14px;font-size:17px;padding:14px 26px}.primary svg{margin:0 0 0 20px}small,.note,footer{display:block;color:#60718a;font-size:13px}
+.info{padding:35px 0 45px;border-top:1px solid #dfe6ee}h2{font-size:25px;letter-spacing:-.055em}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4%;margin-top:24px}article{font-size:15px}article svg{color:#346ac0;background:#eef5ff;border-radius:13px;padding:10px;width:45px;height:45px}article:nth-child(2) svg{color:#297d72;background:#e9f7f3}article:last-child svg{color:#ac6729;background:#fff4e7}h3{margin:12px 0 5px;font-size:18px}a,summary{color:#305fac;font-size:14px}article a{display:inline-block;margin-top:10px;text-underline-offset:4px}footer{border-top:1px solid #e7edf4;padding:22px 0 35px;display:flex}
+.page{max-width:730px;margin:48px auto 90px;min-height:56vh}.page h1{font-size:34px;margin:14px 0}.steps{display:flex;gap:20px;color:#71809a;font-size:14px}.active{color:#215ec5;font-weight:bold;border-bottom:2px solid;padding-bottom:5px}label{display:block;font-size:15px;font-weight:bold;margin:20px 0 7px}input,textarea,.preview{display:block;border:1px solid #d6dfe9;border-radius:12px;padding:13px 16px;width:100%;background:#fff}textarea{resize:vertical;line-height:1.95}#body{min-height:320px}input:focus,textarea:focus{outline:2px solid #76a5fa}details,.tip,.preview{background:#f4f8fe;padding:17px 21px;border-radius:14px;margin:20px 0;font-size:15px}.preview{white-space:pre-wrap;max-height:45vh;overflow:auto}details p{margin:10px 0}.actions{margin-top:24px}.outline{border:1px solid #d3dfef}.danger,#error{color:#af3740}.entry{width:100%;text-align:left;padding:20px 0;border-bottom:1px solid #e5eaf2;border-radius:0;font-size:18px}.entry small{font-weight:400;margin-top:5px}dialog{color:inherit;border:0;border-radius:20px;padding:30px;width:min(92%,460px)}dialog::backdrop{background:#13264465}dialog p{font-size:15px;margin-top:12px}#error{font-size:14px}#msg{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#172d49;color:white;border-radius:12px;padding:12px 20px;width:max-content;max-width:90%;z-index:3}#msg:empty,[hidden]{display:none}
+@media(max-width:760px){header{height:70px;gap:3px}.brand{font-size:19px}.brand svg{width:29px}nav button{font-size:14px;padding:8px}nav svg{display:none}.hero{display:flex;flex-direction:column;padding:34px 0 20px;align-items:start}.art{width:80%;max-width:360px;align-self:center;margin-top:5px}.hero p{font-size:16px}.hero p br{display:none}h1{font-size:clamp(30px,8.5vw,39px)}.grid{display:block}article{margin:0 0 27px;padding-left:56px}article svg{float:left;margin-left:-56px}.page{margin:30px auto}.page h1{font-size:27px}.steps{gap:13px}.actions{gap:8px}button,.primary{padding:11px 14px}.info{padding:25px 0 5px}h2{font-size:22px}}
+</style></head><body>
+<div class="line"><header><button class="brand" onclick="go(home)"><svg width="36" height="34" viewBox="0 0 36 34" fill="none"><path fill="#306bd0" d="M1 13Q1 10 4 8L15 2Q18 0 21 2L32 8Q35 10 35 13V27Q35 32 30 32H6Q1 32 1 27Z"/><path d="M2 12L18 22L34 12" stroke="white" stroke-width="2"/><path fill="white" d="M18 17C5 9 17 5 18 10C20 5 31 9 18 17"/></svg>마음편지</button><nav><button onclick="go(start)">편지 쓰기</button><button onclick="go(archive)" id="box">내 편지함</button><button hidden id="lock" onclick="go(()=>location.reload())">잠금</button></nav></header></div>
+<main id="main" tabindex="-1"></main><footer><b>마음편지 &nbsp; · &nbsp; 2CPlab.</b><span>편지와 개인 기록은 이 브라우저에만 저장됩니다.</span></footer>
+<dialog id="modal"><section id="panel"></section><p id="error" role="alert"></p></dialog><div role="status" id="msg"></div>
+<template id="intro"><section class="hero"><div><div class="tag">나를 위한 편지 쓰기</div><h1>마음에 남은 말,<br><em>편지로</em> 써 보세요.</h1><p>그때 미처 전하지 못한 고마움도, 오래 남은 서운함도<br> 천천히 적어 보세요. 보낼지는 다 쓴 뒤에 정해도 돼요.</p><button class="primary" onclick="start()">편지 쓰기 시작하기 <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12H21M14 5L21 12L14 19"/></svg></button><small id="privacy">저장할 때 비밀번호로 편지를 잠글 수 있어요.</small></div>
+<svg class="art" viewBox="0 0 520 400" role="img" aria-label="푸른 봉투에서 하트가 그려진 편지와 잎사귀가 나오는 모습">
+<defs>
+<linearGradient id="back" x2="0" y2="1"><stop stop-color="#76a6ee"/><stop offset="1" stop-color="#386dc8"/></linearGradient>
+<linearGradient id="face" x2=".15" y2="1"><stop stop-color="#c5dfff"/><stop offset="1" stop-color="#88b5f7"/></linearGradient>
+<linearGradient id="paper" x2="0.25" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="#e7efff"/></linearGradient>
+<filter id="shade" x="-50%" width="200%" y="-50%" height="200%"><feDropShadow dx="0" dy="13" stdDeviation="12" flood-color="#295dc0" flood-opacity=".17"/></filter>
+</defs>
+<ellipse cx="273" cy="350" rx="161" ry="12" fill="#edf4ff"/>
+<path d="M89 261C-14 161 114 74 137 122S28 147 133 71Q243 5 392 58" stroke="#9ab9ed" stroke-width="2" stroke-linecap="round" stroke-dasharray="5 8" fill="none"/>
+<g transform="translate(385 39) rotate(-13)"><path d="M0 15L88 2L26 32Z" fill="#72a4f4"/><path d="M26 32L31 55L88 2" fill="#3869c6"/><path d="M34 34L88 2L61 54" fill="#92bcff"/></g>
+<g fill="#87b9ac"><path d="M396 285Q432 210 472 168Q481 232 396 285M413 273Q475 233 502 249Q473 283 413 273M104 303Q39 295 26 251Q73 249 104 303M105 297Q64 236 86 210Q113 236 105 297" /></g>
+<g transform="rotate(-7 270 230)" filter="url(#shade)"><path fill="url(#back)" d="M113 166L251 57Q267 46 283 57L424 166V323Q424 339 408 339H129Q113 339 113 323Z"/>
+<g transform="rotate(14 266 191)"><rect x="151" y="86" width="237" height="210" rx="12" fill="url(#paper)" stroke="#dbebff"/><path d="M268 155C212 123 258 102 268 124C280 102 325 123 268 155" fill="#fa9689"/><path d="M193 181H342M193 202H342M193 223H298" stroke="#c3d7f5" stroke-width="6" stroke-linecap="round"/></g>
+<path fill="#94bdf7" d="M113 166L270 260L424 166V323Q424 339 408 339H129Q113 339 113 323Z"/><path d="M113 166L270 260L118 333Q113 329 113 323Z" fill="#abceff"/>
+<path d="M117 333L251 241Q268 230 285 241L420 333Q416 339 408 339H129Q122 339 117 333" fill="url(#face)" stroke="#cfe5ff" stroke-width="1.5"/></g>
+<path fill="#ffbf6a" d="M97 44Q98 60 112 61Q98 63 97 78Q95 63 82 61Q95 60 97 44M463 290Q465 302 475 303Q465 305 463 316Q461 305 451 303Q461 302 463 290"/><circle cx="404" cy="119" r="5" fill="#a5c3ff"/></svg></section>
+<section class="info"><h2>편지를 쓰면 어떤 도움이 될까요?</h2><div class="grid">
+<article><i></i><h3>마음에 남은 일을 글로 표현해요</h3><p>힘들었던 경험과 감정을 글로 쓴 연구들에서 우울·불안·스트레스가 평균적으로 조금 줄었습니다. 변화는 시간이 지나 나타나기도 했어요.</p><a target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/36536513/">표현적 글쓰기 연구 ↗</a></article>
+<article><i></i><h3>고마웠던 순간을 돌아봐요</h3><p>누가 어떤 도움을 주었고 내게 어떤 의미였는지 떠올려 보세요. 감사 편지와 일기 등 감사 활동을 다룬 연구에서 행복감이 평균적으로 조금 높아졌어요.</p><a target="_blank" rel="noopener" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12280877/">감사 활동 연구 ↗</a></article>
+<article><i></i><h3>마음이 벅차면 잠시 멈춰요</h3><p>쓰는 동안 감정이 더 힘들어질 수도 있어요. 그럴 땐 멈추거나 주제를 바꾸세요. 괴로움이 계속되면 전문가와 상의하세요. 이 활동은 치료를 대신하지 않아요.</p><a target="_blank" rel="noopener" href="https://www.guilford.com/excerpts/pennebaker.pdf#page=14">글쓰기 주의점 ↗</a></article>
+</div></section></template>
+<script>
+'use strict'
+const $=id=>document.getElementById(id), main=$('main'), modal=$('modal'), enc=new TextEncoder()
+const icon=d=>'<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'"/></svg>'
+const pad=icon('M5 10H19V21H5ZM8 10V7A4 4 0 0 1 16 7V10M12 14V17')
+$('box').insertAdjacentHTML('afterbegin',icon('M3 5H21V19H3ZM3 6L12 13L21 6'))
+let rec,dirty=false,key,salt,timer
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+function notice(t){clearTimeout(timer);$('msg').textContent=t;timer=setTimeout(()=>$('msg').textContent='',4000)}
+function show(html){main.innerHTML=html;window.scrollTo(0,0);main.focus({preventScroll:true})}
+function go(fn){if(fn===archive&&!key&&rec){unlock(()=>go(archive));return}if(dirty&&!confirm('저장하지 않은 변경 사항이 사라져요. 이 화면을 나갈까요?'))return;dirty=false;rec=null;fn()}
+window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=true}}
+function home(){show($('intro').innerHTML);$('privacy').insertAdjacentHTML('afterbegin',pad);main.querySelectorAll('i').forEach((el,i)=>el.outerHTML=icon(['M15 5L19 9M4 20L9 19L21 7L17 3L5 15ZM13 20H21','M12 21L3 12C-3 4 8 0 12 7C16 0 27 4 21 12Z','M21 12A9 9 0 1 1 3 12A9 9 0 1 1 21 12M10 9V15M14 9V15'][i]))}
+function start(){rec={id:crypto.randomUUID(),status:'작성 중',to:'',subject:'',body:'',emotion:'',sense:'',physical:''};step(0)}
+const fields=['to','subject','body','emotion','sense','physical']
+function field(id,title,hint,multi=false){return '<label for="'+id+'">'+title+'</label>'+(multi?'<textarea rows="3"':'<input value="'+esc(rec[id])+'"')+' id="'+id+'" autocomplete="off" spellcheck="false" placeholder="'+hint+'">'+(multi?esc(rec[id])+'</textarea>':'')}
+function step(n){
+let html='<section class="page"><div class="steps">'+['편지 쓰기','나의 변화','보낼지 결정'].map((s,i)=>'<span class="'+(i===n?'active':'')+'">0'+(i+1)+' &nbsp;'+s+'</span>').join('')+'</div>'
+if(!n)html+='<h1>누구에게 쓰고 싶으세요?</h1><p>이름 대신 별칭을 써도 좋아요. 받는 사람 표시는 나만 볼 수 있어요.</p>'+field('to','마음속 받는 사람 · 선택','예) 그날 내 곁에 있어 준 친구')+field('subject','메일 제목 · 선택','편지에 제목을 붙여 주세요')+'<details><summary>첫 문장이 떠오르지 않나요?</summary><p>서운했던 마음 &nbsp; “그날 네가 그렇게 말했을 때 나는…”<br>고마웠던 마음 &nbsp; “아직도 가끔 네가 해 준 말이 생각나…”<br>복잡한 마음 &nbsp; “어디서부터 꺼내야 할지 모르겠지만…”</p></details>'+field('body','편지 본문','그때 하고 싶었던 말을 편하게 적어 보세요.',true)+'<div class="row"><small>자동 저장되지 않아요. 중간에 쉬려면 임시 저장하세요.</small><small id="count"></small></div>'
+if(n===1)html+='<h1>쓰고 난 지금, 어떠세요?</h1><p>쓰기 전과 비교해 달라진 점을 살펴보세요. 변화가 없어도 괜찮아요.</p><div class="tip">'+pad+' 나만의 기록입니다. 세 항목 모두 선택 사항이며 메일에 포함되지 않아요.</div>'+field('emotion','감정의 변화','어떤 감정이 커지거나 잦아들었나요?',true)+field('sense','경험과 생각의 변화','쓰면서 새롭게 떠오른 장면이나 알게 된 점이 있나요?',true)+field('physical','몸의 변화','호흡이나 어깨, 가슴, 속의 느낌은 어떤가요?',true)
+if(n===2)html+='<h1>이 편지를 어떻게 할까요?</h1><p>보내지 않아도 충분해요. 감정이 격하거나 연락이 안전하지 않다면 우선 보관해 두세요.</p><div class="actions"><button class="primary" onclick="save(\'나만 보관\',true)">보내지 않고 보관</button><button class="outline" onclick="save(\'결정 보류\',true)">나중에 결정</button><button class="outline" onclick="review()">메일로 보내기 준비</button></div><h3 style="margin-top:35px">메일 미리보기</h3><small>제목과 본문만 전달됩니다. 나의 변화와 별칭은 제외했어요.</small><div class="preview"><b>'+esc(rec.subject||'(제목 없음)')+'</b><hr style="border:0;border-top:1px solid #dae3f1">'+esc(rec.body)+'</div>'
+show(html+'<div class="actions">'+(n?'<button onclick="step('+(n-1)+')">← 이전</button>':'')+(n<2?'<button class="outline" onclick="save(\'작성 중\')">임시 저장</button><button class="primary" onclick="next('+n+')">'+(n?'보낼지 결정하기':'다 썼어요')+' →</button>':'<button onclick="step(0)">편지 수정</button><button onclick="go(home)">처음으로</button>')+'</div><p class="note" id="state"></p></section>')
+if(!n)$('count').textContent=rec.body.length+'자';if(rec.time){$('state').insertAdjacentHTML('afterend','<button class="danger" id="del">편지와 개인 기록 삭제</button>');$('del').onclick=async()=>{if(confirm('이 편지와 나의 변화 기록을 영구 삭제할까요?')){await query(s=>s.delete(rec.id));dirty=false;rec=null;await list()}}}
+}
+main.oninput=e=>{let f=e.target.id;if(fields.includes(f)){rec[f]=e.target.value;dirty=true;$('state').textContent='저장 전';if(f==='body')$('count').textContent=rec.body.length+'자'}}
+function next(n){if(!rec.body.trim()){notice('편지 본문을 먼저 적어 주세요.');return $('body').focus()}step(n+1)}
+function popup(html){$('panel').innerHTML=html;$('error').textContent='';modal.showModal()}
+modal.onclose=()=>{$('panel').replaceChildren()}
+const cancel='<button onclick="modal.close()">닫기</button>'
+function mailData({subject,body}){return '?subject='+encodeURIComponent(subject.replace(/[\r\n]/g,' '))+'&body='+encodeURIComponent(body.replace(/\r?\n/g,'\r\n'))}
+function review(){
+popup('<h2>메일 앱에서 확인하기</h2><p>메일 앱에 주소와 제목, 본문을 넘깁니다. 앱에서 직접 보내기를 눌러야 발송돼요. 초안이 메일 서비스에 남을 수 있어요.</p><label for="addr">받는 이메일 주소 (저장 안 함)</label><input id="addr" type="email" autocomplete="off" required placeholder="name@example.com"><p>긴 편지이거나 앱이 열리지 않으면 본문을 복사해 붙여 넣으세요. 복사한 내용은 클립보드에 남습니다.</p><div class="actions"><button class="primary" id="launch">메일 앱 열기</button><button class="outline" id="copy">본문만 복사</button>'+cancel+'</div>')
+$('launch').onclick=()=>{let a=$('addr');if(!a.reportValidity())return;if(!/^[a-zA-Z0-9._+-]+@[a-zA-Z0-9.-]+$/.test(a.value))return $('error').textContent='주소를 확인하거나 본문 복사를 이용하세요.';let url='mailto:'+a.value+mailData(rec);if(url.length>1950)return $('error').textContent='긴 편지는 잘릴 수 있어요. 본문만 복사해 주세요.';location.href=url}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(rec.body);$('copy').textContent='복사 완료'}catch{$('error').textContent='복사 권한을 확인해 주세요.'}}
+}
+const db=()=>new Promise((ok,no)=>{let r=indexedDB.open('maeum-letter-v1',1);r.onupgradeneeded=()=>r.result.createObjectStore('vault');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})
+async function query(fn){let d=await db();return new Promise((ok,no)=>{let t=d.transaction('vault','readwrite'),r=fn(t.objectStore('vault'),t);t.oncomplete=()=>{d.close();ok(r?.result)};t.onabort=()=>{d.close();no(Error('저장소 오류'))}})}
+const random=n=>crypto.getRandomValues(new Uint8Array(n))
+async function derive(p,s){let base=await crypto.subtle.importKey('raw',enc.encode(p),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt:s,iterations:600000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function seal(obj,k=key){let iv=random(12);return {iv,data:await crypto.subtle.encrypt({name:'AES-GCM',iv},k,enc.encode(JSON.stringify(obj)))}}
+async function openData(x,k=key){return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:x.iv},k,x.data)))}
+async function unlock(fn){
+try{if(key)return await fn()
+let meta=await query(s=>s.get('meta'))
+popup('<h2>'+ (meta?'내 편지함 열기':'내 편지함 비밀번호 만들기')+'</h2><p>이 기기의 현재 브라우저에 암호화해 저장합니다. 비밀번호를 잊거나 사이트 데이터를 삭제하면 복구할 수 없어요. 공용 기기에서는 저장을 피하세요.</p><label for="pw">비밀번호 (10자 이상)</label><input type="password" id="pw" autocomplete="off">'+(meta?'':'<label for="again">비밀번호 확인</label><input type="password" id="again" autocomplete="off">')+'<div class="actions"><button class="primary" id="enter">'+(meta?'열기':'만들기')+'</button>'+cancel+'</div>')
+let btn=$('enter')
+btn.onclick=async()=>{let p=$('pw').value;if(p.trim().length<10||(!meta&&p!==$('again').value))return $('error').textContent='10자 이상으로 입력하고 비밀번호를 확인해 주세요.'
+btn.disabled=true
+try{let s=meta?.salt||random(16),k=await derive(p,s);if(!modal.open||btn!==$('enter'))return
+if(meta)await openData(meta,k);else{let test=await seal('maeum',k);await query(o=>o.add({...test,salt:s},'meta'))}
+if(!modal.open||btn!==$('enter'))return
+key=k;salt=s;$('lock').hidden=false;modal.close()
+}catch{$('error').textContent='비밀번호 또는 브라우저 저장 권한을 확인하세요.';btn.disabled=false;return}
+try{await fn()}catch{notice('저장소를 이용할 수 없어요. 용량과 권한을 확인하세요.')}}
+$('panel').onkeydown=e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT')btn.click()}
+}catch{notice('브라우저 저장 공간과 권한을 확인하세요. 작업을 완료하지 못했어요.')}}
+function save(status,leave=false){
+if(!fields.some(f=>rec[f].trim()))return notice('내용을 먼저 입력해 주세요.')
+unlock(async()=>{let r=rec,copy={...r,status,time:Date.now()},sealed=await seal(copy);await query(s=>s.put(sealed,r.id));if(rec!==r)return
+if(fields.some(f=>r[f]!==copy[f]))return notice('저장 중 바뀐 내용은 다시 저장해 주세요.')
+dirty=false;rec=copy;$('state').textContent='이 브라우저에 저장됨';notice('편지함에 저장했어요.');if(leave)await list()})
+}
+function archive(){unlock(list)}
+async function list(){
+let rows=(await query(s=>s.getAllKeys())).filter(k=>k!=='meta')
+let letters=await Promise.all(rows.map(async id=>openData(await query(s=>s.get(id)))))
+letters.sort((a,b)=>b.time-a.time)
+show('<section class="page"><div class="row"><h1>내 편지함</h1><button class="primary" onclick="start()">새 편지 쓰기</button></div><p>'+pad+' 이 브라우저에 암호화해 보관합니다. 자리를 비울 때는 잠가 주세요.</p><details><summary>백업 및 복원</summary><p>사이트 데이터를 지우기 전에 암호화된 백업 파일을 받아 PC나 개인 Google Drive에 보관하세요. 복원할 때는 백업 당시 비밀번호가 필요해요. 복원한 편지는 새 사본으로 추가됩니다.</p><button class="outline" id="backup">백업 받기</button><label for="file">백업 파일 불러오기</label><input type="file" id="file" accept=".json"></details><div id="items"></div></section>')
+if(!letters.length)$('items').textContent='아직 저장한 편지가 없어요.'
+letters.forEach(r=>{let item=document.createElement('button');item.className='entry';item.innerHTML=esc(r.subject||r.to||'제목 없는 편지')+'<small>'+esc(r.status)+' · '+new Date(r.time).toLocaleString('ko-KR')+' · '+esc(r.to)+'</small>';item.onclick=()=>{rec=r;step(r.status==='작성 중'?0:2)};$('items').append(item)})
+$('backup').onclick=async()=>{let x=await seal(letters),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({salt:[...salt],iv:[...x.iv],data:[...new Uint8Array(x.data)]})],{type:'application/json'}));a.download='maeum-'+Date.now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+$('file').onchange=async e=>{let f=e.target.files[0];if(!f)return;e.target.value=''
+popup('<h2>백업 복원</h2><label for="old">백업 당시 편지함 비밀번호</label><input type="password" id="old"><div class="actions"><button id="restore" class="primary">사본 추가</button>'+cancel+'</div>')
+$('panel').onkeydown=null
+$('restore').onclick=async e=>{let btn=e.target;btn.disabled=true;try{let x=JSON.parse(await f.text()),k=await derive($('old').value,new Uint8Array(x.salt)),arr=await openData({iv:new Uint8Array(x.iv),data:new Uint8Array(x.data)},k)
+if(!Array.isArray(arr)||arr.some(r=>!fields.every(i=>typeof r[i]==='string')))throw Error()
+let all=await Promise.all(arr.map(async r=>{let id=crypto.randomUUID();return [await seal({...r,id}),id]}));if(!modal.open||btn!==$('restore'))return;await query(s=>{for(let pair of all)s.add(...pair)});modal.close();await list();notice(arr.length+'통을 복원했어요.')}catch{$('error').textContent='백업 파일과 비밀번호를 확인하세요.';btn.disabled=false}}}
+}
+home()
+</script></body></html>
