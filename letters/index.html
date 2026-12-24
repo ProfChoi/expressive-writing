@@ -15,9 +15,15 @@ main:focus{outline:none}*{box-sizing:border-box}body{margin:0;color:#192d48;font
 .info article a{font-weight:600;text-decoration:none;border-bottom:1px solid #cfdbec;padding:4px 0}.info article:nth-child(2) a{color:#176f61}.info article:last-child a{color:#96501b}
 .reading{max-width:850px;margin:35px auto 60px}.reading a,.reading summary{color:var(--ink);font-weight:600;text-decoration:none}.reading a:hover{text-decoration:underline;text-underline-offset:5px}.cover{margin:20px auto 40px;padding:40px 7%;background:var(--wash);border-radius:24px}.rubric,.reading aside small{color:var(--ink);font-weight:700}.rubric svg{width:27px;height:27px;margin-right:12px}.cover h1{font-size:clamp(29px,4vw,43px);margin:15px 0;line-height:1.36}.cover p{font-size:18px;max-width:640px}.prose{max-width:710px;margin:auto}.prose p,.prose blockquote{font-size:17px;line-height:1.96;color:#394f66;margin:14px 0}.prose h2{font-size:24px;line-height:1.5;margin:30px 0 14px}.numbers{display:flex;justify-content:space-around;text-align:center;border-block:1px solid #e5ebf2;margin:22px 0;padding:18px 0}.numbers div{flex:1}.numbers div+div{border-left:1px solid #e5ebf2}.numbers b{font-size:27px;color:var(--ink);letter-spacing:-.04em}.reading details{padding:12px 0;background:white}.reading details p,.reading li p{font-size:16px;margin:5px 0}.reading aside{background:var(--wash);border-radius:20px;padding:28px 6%;margin:26px 0}.reading aside h2{margin:6px 0}.reading aside p{margin:8px 0 20px}.reading blockquote{background:white;border-radius:12px;padding:18px 22px;margin:0}.reading blockquote small{margin-bottom:5px}.reading ol{list-style:decimal-leading-zero;padding-left:30px}.reading li{padding:8px 0 8px 4px}.reading li::marker{font-weight:700;color:var(--ink)}.endnote{margin:30px 0 42px}.reading .primary{background:var(--ink)}.citation{border-top:1px solid #e1e8f1}.citation h2{font-size:19px}.citation p{font-size:15px;letter-spacing:0;line-height:1.6;margin:5px 0;word-break:normal}.citation .actions{margin-top:14px;gap:18px}
 @media(max-width:600px){.reading{margin:20px auto 35px}.reading>.row small{display:none}.cover{margin:14px 0 20px;padding:26px 20px}.prose h2{font-size:21px}.cover p,.prose p,.prose blockquote{font-size:16px}.numbers b{font-size:20px}.numbers small{font-size:12px}.reading blockquote{padding:14px}.reading aside{padding:22px 16px}.endnote{gap:20px}.citation .actions{gap:8px}}
+
+.supportLine{display:block;margin-top:12px;font-size:14px;color:#466078}.supportLine a,.support a,.reading .support a{display:inline-block;margin:0;padding:4px 0;font-weight:700;color:#195f61;border:0;text-decoration:underline;text-underline-offset:4px}
+.support{background:#f0f7f6;color:#294e51;border-radius:14px;padding:17px 21px;margin:24px 0;font-size:15px}.support a,.reading .support a{display:block;width:fit-content;margin-top:4px;font-size:16px}.support span{display:block}
+.contextNote{padding:16px 20px;background:#f3f7fd;color:#385371;font-size:15px;border-radius:12px}
+dialog:has(#launch){width:min(94%,560px);padding:24px}#panel .preview{max-height:24vh;margin:12px 0}.sendGrid{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 8px}.sendGrid button{padding:11px 14px;font-size:14px}.mailBox{border-top:1px solid #dbe4ef;margin:15px 0;padding-top:12px}.mailBox label{margin-top:0}.mailBox small{margin:9px 0}.mailBox button{width:100%}#result:not(:empty){background:#edf6f4;border-radius:10px;padding:10px;margin-bottom:12px}#result textarea{margin-top:8px}
+@media(max-width:500px){dialog:has(#launch){padding:16px}.sendGrid button{flex:1;padding:10px 6px}.sendGrid .primary{flex-basis:100%}.support{padding:15px}}
 </style></head><body>
 <div class="line"><header><button class="brand" onclick="go(home)"><svg width="36" height="34" viewBox="0 0 36 34" fill="none"><path fill="#306bd0" d="M1 13Q1 10 4 8L15 2Q18 0 21 2L32 8Q35 10 35 13V27Q35 32 30 32H6Q1 32 1 27Z"/><path d="M2 12L18 22L34 12" stroke="white" stroke-width="2"/><path fill="white" d="M18 17C5 9 17 5 18 10C20 5 31 9 18 17"/></svg>마음편지</button><nav><button onclick="go(start)">편지 쓰기</button><button onclick="go(archive)" id="box">내 편지함</button><button hidden id="lock" onclick="go(()=>location.reload())">잠금</button></nav></header></div>
-<main id="main" tabindex="-1"></main><footer><b>마음편지 2.0 &nbsp; · &nbsp; 2CPlab.</b><span>편지와 개인 기록은 이 브라우저에만 저장됩니다.</span></footer>
+<main id="main" tabindex="-1"></main><footer><b>마음편지 2.1 &nbsp; · &nbsp; 2CPlab.</b><span>편지와 개인 기록은 이 브라우저에만 저장됩니다.</span></footer>
 <dialog id="modal"><section id="panel"></section><p id="error" role="alert"></p></dialog><div role="status" id="msg"></div>
 <template id="intro"><section class="hero"><div><div class="tag">나를 위한 편지 쓰기</div><h1>마음에 남은 말,<br><em>편지로</em> 써 보세요.</h1><p>그때 미처 전하지 못한 고마움도, 오래 남은 서운함도<br> 천천히 적어 보세요. 보낼지는 다 쓴 뒤에 정해도 돼요.</p><button class="primary" onclick="start()">편지 쓰기 시작하기 <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12H21M14 5L21 12L14 19"/></svg></button><small id="privacy">편지는 이 브라우저에 비밀번호로 암호화해 저장해요.</small></div>
 <svg class="art" viewBox="0 0 520 400" role="img" aria-label="푸른 봉투에서 하트가 그려진 편지와 잎사귀가 나오는 모습">
@@ -39,7 +45,7 @@ main:focus{outline:none}*{box-sizing:border-box}body{margin:0;color:#192d48;font
 <section class="info" id="reading"><h2>편지를 쓰면 어떤 도움이 될까요?</h2><div class="grid">
 <article><i></i><h3>마음에 남은 일을 글로 표현해요</h3><p>힘들었던 경험과 감정을 글로 쓴 연구들에서 우울·불안·스트레스가 평균적으로 조금 줄었습니다. 변화는 시간이 지나 나타나기도 했어요.</p><a href="?guide=writing">표현적 글쓰기 연구 해설 →</a></article>
 <article><i></i><h3>고마웠던 순간을 돌아봐요</h3><p>누가 어떤 도움을 주었고 내게 어떤 의미였는지 떠올려 보세요. 감사 편지와 일기 등 감사 활동을 다룬 연구에서 행복감이 평균적으로 조금 높아졌어요.</p><a href="?guide=gratitude">감사 활동 연구 해설 →</a></article>
-<article><i></i><h3>마음이 벅차면 잠시 멈춰요</h3><p>쓰는 동안 감정이 더 힘들어질 수도 있어요. 그럴 땐 멈추거나 주제를 바꾸세요. 괴로움이 계속되면 전문가와 상의하세요. 이 활동은 치료를 대신하지 않아요.</p><a href="?guide=care">안전한 글쓰기 안내 →</a></article>
+<article><i></i><h3>마음이 벅차면 잠시 멈춰요</h3><p>쓰는 동안 감정이 더 힘들어질 수도 있어요. 그럴 땐 멈추거나 주제를 바꾸세요. 괴로움이 계속되면 전문가와 상의하세요. 이 활동은 치료를 대신하지 않아요.</p><a href="?guide=care">안전한 글쓰기 안내 →</a><span class="supportLine"><a href="tel:109">자살예방상담전화 109</a> · 24시간</span></article>
 </div></section></template>
 <script>
 'use strict'
@@ -85,10 +91,11 @@ return `<div class="range"><div class="row"><label for="${id}">${m}</label><div>
 }).join('')
 }
 function rate(side,i,v){rec[side][i]=v;let id=side+i,b=$(id);b.value=v??5;b.className=v===null?'off':'';b.setAttribute('aria-valuetext',v??'미기록');$(id+'val').textContent=v??'미기록';changed()}
+const help109='<div class="support"><b>혼자 감당하기 어려울 때</b><span>글쓰기를 잠시 멈추고 믿을 수 있는 사람에게 도움을 청해 보세요. 죽고 싶은 생각이 들거나 스스로를 해칠까 걱정된다면 언제든 전화하세요.</span><a href="tel:109">자살예방상담전화 109 · 24시간</a></div>'
 function compare(){
 let h=measures.map((m,i)=>{let a=rec.before[i],b=rec.after[i];if(a==null&&b==null)return ''
 return '<div class="pair"><b>'+m+'</b>'+[a,b].map((v,j)=>'<small>쓰기 '+(j?'후':'전')+'　'+(v??'미기록')+'</small><div class="track"><div style="width:'+((v??0)*10)+'%"></div></div>').join('')+'</div>'}).join('')
-return h?'<h3>쓰고 나니 무엇이 달라졌나요?</h3><div class="compare">'+h+'</div><small>스스로 느낀 정도를 기록한 값입니다. 어느 방향으로 변하든, 그대로여도 괜찮아요.</small>':''
+return h?'<h3>쓰고 나니 무엇이 달라졌나요?</h3><div class="compare">'+h+'</div><div class="contextNote"><b>글을 쓴 직후에는 마음이 더 무거울 수 있어요.</b><br>변화가 시간이 지나서 나타나기도 해요. 지금 점수가 그대로이거나 불편감이 커졌다고 해서 글을 잘못 쓴 것은 아니에요. 괴로움이 계속된다면 쉬고 도움을 청하세요.</div>':''
 }
 function date(t){return new Date(t).toLocaleString('ko-KR',{year:'numeric',month:'long',day:'numeric',hour:'numeric',minute:'2-digit'})}
 function dueLabel(r){return r.due?(Date.now()>=r.due?'다시 읽을 시간이에요 · ':'다시 읽을 예정 · ')+date(r.due):''}
@@ -109,7 +116,7 @@ if(n===0)html+=`<h1>어떤 마음을 담고 싶으세요?</h1><p>가까운 마�
 <details><summary>쓰기 전, 지금 내 마음과 몸은 어떤가요? · 선택</summary>${scales('before')}</details>
 <div class="actions"><button class="primary" onclick="step(1)">편지 쓰기 →</button></div>`
 if(n===1)html+='<h1>'+kinds[rec.kind][0]+'</h1><p class="guide">'+kinds[rec.kind][1]+'</p><p>지금은 나만 읽을 원본이에요. 보낼 글은 나중에 따로 다듬을 수 있어요.</p>'+field('to','마음속 받는 사람 · 선택','이름이나 별칭은 나만 볼 수 있어요')+field('subject','원본 제목 · 선택','이 마음을 한 문장으로 적는다면')+field('body','편지 본문','그때 하고 싶었던 말을 편하게 적어 보세요.',true)+'<div class="row"><small>벅차면 잠시 쉬어도 괜찮아요.</small><small id="count">'+rec.body.length+'자</small></div><div class="actions"><button onclick="step(0)">← 준비</button><button class="primary" onclick="proceed()">다 썼어요 →</button></div>'
-if(n===2)html+='<h1>쓰고 난 지금, 어떠세요?</h1><p>'+pad+' 모두 선택 사항입니다. 이 기록은 메일에 포함되지 않아요.</p><details '+(rec.before.some(v=>v!==null)||rec.after.some(v=>v!==null)?'open':'')+'><summary>쓰기 후, 마음과 몸의 느낌 기록하기</summary>'+scales('after')+'</details>'+field('emotion','감정의 변화','어떤 감정이 커지거나 잦아들었나요?',true)+field('sense','경험과 생각의 변화','새롭게 떠오른 장면이나 알게 된 점이 있나요?',true)+field('physical','몸의 변화','호흡이나 어깨, 가슴은 어떤가요?',true)+'<div class="actions"><button onclick="step(1)">← 편지로</button><button class="primary" onclick="step(3)">돌아보고 결정하기 →</button></div>'
+if(n===2)html+='<h1>쓰고 난 지금, 어떠세요?</h1><p>'+pad+' 모두 선택 사항입니다. 이 기록은 전달용 편지에 포함되지 않아요.</p><details '+(rec.before.some(v=>v!==null)||rec.after.some(v=>v!==null)?'open':'')+'><summary>쓰기 후, 마음과 몸의 느낌 기록하기</summary>'+scales('after')+'</details>'+field('emotion','감정의 변화','어떤 감정이 커지거나 잦아들었나요?',true)+field('sense','경험과 생각의 변화','새롭게 떠오른 장면이나 알게 된 점이 있나요?',true)+field('physical','몸의 변화','호흡이나 어깨, 가슴은 어떤가요?',true)+'<div class="actions"><button onclick="step(1)">← 편지로</button><button class="primary" onclick="step(3)">돌아보고 결정하기 →</button></div>'
 if(n===3)html+=`<h1>이 편지를 어떻게 할까요?</h1>${rec.due?'<div class="tip">'+dueLabel(rec)+'</div>':''}${original()}${compare()}
 <h3>지금은 나만 간직할 수 있어요</h3><p>연락이 안전하지 않거나 마음이 복잡하다면, 시간을 두고 읽어 보세요.</p>
 <div class="actions"><button class="primary" onclick="decide('나만 보관')">보내지 않고 보관</button><button class="outline" onclick="decide('결정 보류')">나중에 결정</button></div>
@@ -118,8 +125,9 @@ if(n===3)html+=`<h1>이 편지를 어떻게 할까요?</h1>${rec.due?'<div class
 <h3>전하고 싶은 말이 있다면</h3><p>원본은 보존하고 전달용 사본만 편집합니다.</p>
 <div class="actions"><button class="outline" onclick="prepare()">${rec.hasCopy?'전달용 사본 이어 쓰기':'전달용 편지 만들기'} →</button></div>
 <div class="actions"><button onclick="step(2)">← 나의 변화</button><button onclick="step(5)">마무리로 이동 →</button></div>`
-if(n===4)html+='<h1>어떤 말을 전하고 싶으세요?</h1><p>상대가 한 일과 내가 느낀 감정을 구분하고, 바라는 점을 적어 보세요. 원본과 사본은 서로의 수정 사항을 반영하지 않아요.</p>'+original()+field('outSubject','전달할 제목 · 선택','메일 제목')+field('outBody','전달할 본문','상대에게 전할 내용만 남겨 주세요.',true)+'<small>아래 버튼으로 메일 내용을 확인하세요. 이 화면에서는 발송되지 않아요. 기존 숙려 일정은 결정 화면에서 ‘나중에 결정’을 선택하면 해제됩니다.</small><div class="actions"><button onclick="step(3)">← 결정으로</button><button class="primary" onclick="review()">발송 전 최종 확인</button><button class="outline" onclick="step(5)">마무리로 →</button></div>'
-if(n===5)html+='<h1>잠시 나에게 돌아올 시간이에요.</h1><p>마음속 이야기를 꺼내느라 애쓰셨어요. 잠깐 손을 내려놓고 발이 바닥에 닿는 느낌을 살펴보세요. 숨은 편하게 쉬세요.</p>'+(rec.due?'<div class="tip">'+dueLabel(rec)+'</div>':'')+'<details '+(rec.need||rec.learn||rec.kindWord?'open':'')+'><summary>나에게 남기는 세 가지 질문 · 선택</summary><p>이 답변은 메일에 포함되지 않아요.</p>'+field('need','지금 나에게 가장 필요한 것은 무엇인가요?','잠깐의 산책, 누군가와의 대화…',true)+field('learn','나에 대해 새롭게 알게 된 것이 있나요?','작은 발견도 좋아요.',true)+field('kindWord','지금의 나에게 한마디 해 준다면요?','나에게 해 주고 싶은 말',true)+'</details><div class="actions"><button onclick="step(3)">← 결정으로</button><button class="primary" onclick="finish()">저장하고 마치기</button><button onclick="go(home)">처음으로</button></div>'
+if(n===4)html+='<h1>어떤 말을 전하고 싶으세요?</h1><p>상대가 한 일과 내가 느낀 감정을 구분하고, 바라는 점을 적어 보세요. 원본과 사본은 서로의 수정 사항을 반영하지 않아요.</p>'+original()+field('outSubject','전달할 제목 · 선택','메일 제목')+field('outBody','전달할 본문','상대에게 전할 내용만 남겨 주세요.',true)+'<small>아래 버튼으로 공유하거나 저장할 내용을 확인하세요. 이 화면에서는 발송되지 않아요. 기존 숙려 일정은 결정 화면에서 ‘나중에 결정’을 선택하면 해제됩니다.</small><div class="actions"><button onclick="step(3)">← 결정으로</button><button class="primary" onclick="review()">발송 전 최종 확인</button><button class="outline" onclick="step(5)">마무리로 →</button></div>'
+if(n===5)html+='<h1>잠시 나에게 돌아올 시간이에요.</h1><p>마음속 이야기를 꺼내느라 애쓰셨어요. 잠깐 손을 내려놓고 발이 바닥에 닿는 느낌을 살펴보세요. 숨은 편하게 쉬세요.</p>'+(rec.due?'<div class="tip">'+dueLabel(rec)+'</div>':'')+'<details '+(rec.need||rec.learn||rec.kindWord?'open':'')+'><summary>나에게 남기는 세 가지 질문 · 선택</summary><p>이 답변은 전달용 편지에 포함되지 않아요.</p>'+field('need','지금 나에게 가장 필요한 것은 무엇인가요?','잠깐의 산책, 누군가와의 대화…',true)+field('learn','나에 대해 새롭게 알게 된 것이 있나요?','작은 발견도 좋아요.',true)+field('kindWord','지금의 나에게 한마디 해 준다면요?','나에게 해 주고 싶은 말',true)+'</details><div class="actions"><button onclick="step(3)">← 결정으로</button><button class="primary" onclick="finish()">저장하고 마치기</button><button onclick="go(home)">처음으로</button></div>'
+if(n===2||n===5)html+=help109
 show(html+'<div class="tools">'+(n!==5?'<button class="outline" onclick="save(rec.status)">편지함에 저장</button> ':'')+'<small id="state">'+(dirty?'저장 전':rec.time?'이 브라우저에 저장됨':'자동 저장되지 않습니다.')+'</small></div></section>')
 if(rec.time){$('state').insertAdjacentHTML('afterend','<button class="danger" id="del">편지와 개인 기록 삭제</button>');$('del').onclick=async()=>{if(confirm('원본, 전달용 사본과 개인 기록을 영구 삭제할까요?')){await query(s=>s.delete(rec.id));dirty=false;rec=null;await list()}}}
 }
@@ -129,12 +137,57 @@ function popup(html){$('panel').innerHTML=html;$('error').textContent='';modal.s
 modal.onclose=()=>{$('panel').replaceChildren()}
 const cancel='<button onclick="modal.close()">닫기</button>'
 function mailData({subject,body}){return '?subject='+encodeURIComponent(subject.replace(/[\r\n]/g,' '))+'&body='+encodeURIComponent(body.replace(/\r?\n/g,'\r\n'))}
+function shareText({subject,body}){return subject?subject+'\n\n'+body:body}
+function mailPlan(addr,message){
+const base='mailto:'+addr,full=base+mailData(message)
+if(full.length<=1950)return {url:full,copy:''}
+const header=base+mailData({subject:message.subject,body:''})
+return header.length<=1950?{url:header,copy:message.body}:{url:base,copy:shareText(message),includeTitle:true}
+}
+function textFile(message){return new Blob(['\uFEFF',shareText(message)],{type:'text/plain;charset=utf-8'})}
 function review(){
 if(!rec.outBody.trim())return notice('전달할 본문을 먼저 적어 주세요.')
-const message=outgoing(rec)
-popup('<h2>발송 전 최종 확인</h2><div class="preview"><b>'+esc(message.subject||'(제목 없음)')+'</b><br>'+esc(message.body)+'</div><small>전달용 제목과 본문만 포함됩니다.</small><p>메일 앱에 주소와 제목, 본문을 넘깁니다. 앱에서 직접 보내기를 눌러야 발송돼요. 초안이 메일 서비스에 남을 수 있어요.</p><label for="addr">받는 이메일 주소 (저장 안 함)</label><input id="addr" type="email" autocomplete="off" required placeholder="name@example.com"><p>긴 편지이거나 앱이 열리지 않으면 본문을 복사해 붙여 넣으세요. 복사한 내용은 클립보드에 남습니다.</p><div class="actions"><button class="primary" id="launch">메일 앱 열기</button><button class="outline" id="copy">본문만 복사</button><button onclick="modal.close();step(5)">마무리로</button>'+cancel+'</div>')
-$('launch').onclick=()=>{let a=$('addr');if(!a.reportValidity())return;if(!/^[a-zA-Z0-9._+-]+@[a-zA-Z0-9.-]+$/.test(a.value))return $('error').textContent='주소를 확인하거나 본문 복사를 이용하세요.';let url='mailto:'+a.value+mailData(message);if(url.length>1950)return $('error').textContent='긴 편지는 잘릴 수 있어요. 본문만 복사해 주세요.';location.href=url}
-$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(message.body);$('copy').textContent='복사 완료'}catch{$('error').textContent='복사 권한을 확인해 주세요.'}}
+const message=outgoing(rec),payload={text:shareText(message)}
+const supports=typeof navigator.share==='function'
+popup(`<div class="row"><h2>발송 전 최종 확인</h2>${cancel}</div>
+<div class="preview"><b>${esc(message.subject||'(제목 없음)')}</b><br>${esc(message.body)}</div>
+<small>전달용 제목과 본문만 담았어요. 공유할 앱에서 받을 사람과 내용을 다시 확인하세요.</small>
+<div class="sendGrid">
+<button id="shareNow" class="primary" ${supports?'':'disabled'}>다른 앱으로 공유</button>
+<button class="outline" id="copy">본문만 복사</button>
+<button class="outline" id="txt">텍스트 파일 저장</button></div>
+<small>${supports?'공유 목록에 표시되는 앱은 기기마다 달라요.':'이 브라우저는 앱 공유를 지원하지 않아요. 복사나 파일 저장을 이용하세요.'} 클립보드와 텍스트 파일에는 암호화되지 않은 내용이 남아요.</small>
+<div class="mailBox"><label for="addr">메일로 보내기 · 받는 주소</label><input id="addr" type="email" autocomplete="off" maxlength="254" required placeholder="name@example.com">
+<small id="mailHint"></small><button class="primary" id="launch"></button></div>
+<div id="result" role="status"></div><button class="outline" onclick="modal.close();step(5)">마무리로 →</button>`)
+const a=$('addr'),result=$('result'),launch=$('launch')
+function update(){
+let plan=mailPlan(a.value,message)
+launch.textContent=plan.copy?(plan.includeTitle?'제목과 본문 복사 후 메일 앱 열기':'본문 복사 후 메일 앱 열기'):'메일 앱 열기'
+$('mailHint').textContent=plan.copy?(plan.includeTitle?'제목도 길어 제목과 본문을 함께 복사해요. 메일 앱에서 제목을 따로 옮겨 주세요.':'긴 편지는 본문 전체를 복사하고 주소와 제목을 채워 드려요. 메일 앱의 본문 칸에 붙여 넣은 뒤 보내세요.'):'메일 앱에서 내용을 확인하고 직접 보내세요. 메일 서비스에 초안이 남을 수 있어요.'
+}
+a.oninput=update;update()
+function manual(text){
+result.textContent='자동 복사를 사용할 수 없어요. 아래 글을 직접 복사해 주세요.'
+let area=document.createElement('textarea');area.readOnly=true;area.rows=4;area.setAttribute('aria-label','직접 복사할 글');area.value=text;result.append(area);area.focus();area.select()
+}
+launch.onclick=async()=>{
+if(!a.reportValidity())return
+if(!/^[a-zA-Z0-9._+-]+@[a-zA-Z0-9.-]+$/.test(a.value)){result.textContent='받는 주소를 확인해 주세요.';return}
+const addr=a.value,plan=mailPlan(addr,message)
+if(plan.copy){
+try{await navigator.clipboard.writeText(plan.copy)}catch{manual(plan.copy);return}
+if(!modal.open||a!==$('addr')||addr!==a.value)return
+result.textContent='복사했어요. 메일 앱에 붙여 넣어 주세요.'
+}
+location.href=plan.url
+}
+$('shareNow').onclick=async()=>{
+try{await navigator.share(payload);result.textContent='공유한 앱에서 전달 여부를 확인해 주세요.'}
+catch(e){result.textContent=e.name==='AbortError'?'공유를 취소했어요.':'이 기기에서 공유가 어려워요. 복사하거나 텍스트 파일로 저장해 주세요.'}
+}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(message.body);result.textContent='전달용 본문을 복사했어요.'}catch{manual(message.body)}}
+$('txt').onclick=()=>{let link=document.createElement('a');link.download='마음편지-전달용.txt';link.href=URL.createObjectURL(textFile(message));link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000)}
 }
 const db=()=>new Promise((ok,no)=>{let r=indexedDB.open('maeum-letter-v1',1);r.onupgradeneeded=()=>r.result.createObjectStore('vault');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})
 async function query(fn){let d=await db();return new Promise((ok,no)=>{let t=d.transaction('vault','readwrite'),r=fn(t.objectStore('vault'),t);t.oncomplete=()=>{d.close();ok(r?.result)};t.onabort=()=>{d.close();no(Error('저장소 오류'))}})}
@@ -227,7 +280,7 @@ show(`<section class="reading" style="--ink:${data.color};--wash:${data.tint}">
 <h1>${data.title}</h1><p>${data.lead}</p></div>
 <section class="prose"><h2>${data.heading}</h2>${stats}<p>${data.body}</p><p>${data.limit}</p>${detail}
 <aside><small>마음편지 연습</small><h2>${data.practice}</h2><p>${data.prompt}</p><blockquote><small>편지 예시</small>${data.sample}</blockquote></aside>
-<p>${data.end}</p>
+<p>${data.end}</p>${id==="care"?help109:""}
 <div class="row endnote"><button class="primary" onclick="go(start)">편지 쓰기 시작하기　→</button><a href="?guide=${next}">다음 글　${notes[next].label} →</a></div>
 <section class="citation"><h2>참고 문헌</h2><b>${data.source}</b><p lang="en">${data.paper}</p><small>${data.journal}</small>
 <div class="actions"><a target="_blank" rel="noopener noreferrer" href="${data.url}">${data.link} 보기 ↗</a>${data.doi?'<a target="_blank" rel="noopener noreferrer" href="https://doi.org/'+data.doi+'">DOI '+data.doi+' ↗</a>':''}</div></section></section></section>`)
