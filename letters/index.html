@@ -11,6 +11,10 @@ main:focus{outline:none}*{box-sizing:border-box}body{margin:0;color:#192d48;font
 
 .page{margin-top:36px}.steps{gap:8px;margin-bottom:24px}.steps span{flex:1;text-align:center;padding:8px 0;border-bottom:3px solid #edf2fa}.steps .active{border-color:#336ed2}.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0}.choices button{border:1px solid #dfe6ef;text-align:left;padding:13px 18px}.choices button[aria-pressed=true]{background:#eef5ff;color:#255fb9;border-color:#4980d7}.choices button[aria-pressed=true]:after{content:'✓';float:right}.guide{border-left:3px solid #6696e5;padding:4px 16px;margin:20px 0;color:#2a558c}.range{padding:10px 0;border-bottom:1px solid #dae5f3}.range label{margin:0}.range input{padding:0;margin:6px 0;height:24px;accent-color:#316acd}.range input.off{opacity:.45}.range button{font-size:13px;padding:3px 6px}.range output{font-weight:bold;color:#215ec5}.compare{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:16px 0}.pair{background:#f6f9fd;padding:14px 18px;border-radius:14px}.track{height:6px;background:#e0e8f3;margin:3px 0 8px;border-radius:4px}.track div{height:100%;border-radius:4px;background:#91a9c7}.track:last-child div{background:#427bd5}.page .actions{margin-bottom:18px}.page summary{font-weight:600;font-size:16px}.page h3{margin-top:25px}.tools{margin-top:24px;border-top:1px solid #e7edf5;padding-top:16px}.tools button{font-size:14px}.entry strong{color:#245fb9;font-size:14px}.page #outBody{min-height:290px}.page details .preview{background:white}.page small{font-size:14px}
 @media(max-width:560px){.steps{gap:4px;font-size:13px}.steps span{letter-spacing:-.06em}.choices button{padding:12px 9px;font-size:14px}.compare{grid-template-columns:1fr;gap:8px}.tip,details{padding:14px}.page h1{font-size:26px}}
+
+.info article a{font-weight:600;text-decoration:none;border-bottom:1px solid #cfdbec;padding:4px 0}.info article:nth-child(2) a{color:#176f61}.info article:last-child a{color:#96501b}
+.reading{max-width:850px;margin:35px auto 60px}.reading a,.reading summary{color:var(--ink);font-weight:600;text-decoration:none}.reading a:hover{text-decoration:underline;text-underline-offset:5px}.cover{margin:20px auto 40px;padding:40px 7%;background:var(--wash);border-radius:24px}.rubric,.reading aside small{color:var(--ink);font-weight:700}.rubric svg{width:27px;height:27px;margin-right:12px}.cover h1{font-size:clamp(29px,4vw,43px);margin:15px 0;line-height:1.36}.cover p{font-size:18px;max-width:640px}.prose{max-width:710px;margin:auto}.prose p,.prose blockquote{font-size:17px;line-height:1.96;color:#394f66;margin:14px 0}.prose h2{font-size:24px;line-height:1.5;margin:30px 0 14px}.numbers{display:flex;justify-content:space-around;text-align:center;border-block:1px solid #e5ebf2;margin:22px 0;padding:18px 0}.numbers div{flex:1}.numbers div+div{border-left:1px solid #e5ebf2}.numbers b{font-size:27px;color:var(--ink);letter-spacing:-.04em}.reading details{padding:12px 0;background:white}.reading details p,.reading li p{font-size:16px;margin:5px 0}.reading aside{background:var(--wash);border-radius:20px;padding:28px 6%;margin:26px 0}.reading aside h2{margin:6px 0}.reading aside p{margin:8px 0 20px}.reading blockquote{background:white;border-radius:12px;padding:18px 22px;margin:0}.reading blockquote small{margin-bottom:5px}.reading ol{list-style:decimal-leading-zero;padding-left:30px}.reading li{padding:8px 0 8px 4px}.reading li::marker{font-weight:700;color:var(--ink)}.endnote{margin:30px 0 42px}.reading .primary{background:var(--ink)}.citation{border-top:1px solid #e1e8f1}.citation h2{font-size:19px}.citation p{font-size:15px;letter-spacing:0;line-height:1.6;margin:5px 0;word-break:normal}.citation .actions{margin-top:14px;gap:18px}
+@media(max-width:600px){.reading{margin:20px auto 35px}.reading>.row small{display:none}.cover{margin:14px 0 20px;padding:26px 20px}.prose h2{font-size:21px}.cover p,.prose p,.prose blockquote{font-size:16px}.numbers b{font-size:20px}.numbers small{font-size:12px}.reading blockquote{padding:14px}.reading aside{padding:22px 16px}.endnote{gap:20px}.citation .actions{gap:8px}}
 </style></head><body>
 <div class="line"><header><button class="brand" onclick="go(home)"><svg width="36" height="34" viewBox="0 0 36 34" fill="none"><path fill="#306bd0" d="M1 13Q1 10 4 8L15 2Q18 0 21 2L32 8Q35 10 35 13V27Q35 32 30 32H6Q1 32 1 27Z"/><path d="M2 12L18 22L34 12" stroke="white" stroke-width="2"/><path fill="white" d="M18 17C5 9 17 5 18 10C20 5 31 9 18 17"/></svg>마음편지</button><nav><button onclick="go(start)">편지 쓰기</button><button onclick="go(archive)" id="box">내 편지함</button><button hidden id="lock" onclick="go(()=>location.reload())">잠금</button></nav></header></div>
 <main id="main" tabindex="-1"></main><footer><b>마음편지 2.0 &nbsp; · &nbsp; 2CPlab.</b><span>편지와 개인 기록은 이 브라우저에만 저장됩니다.</span></footer>
@@ -32,10 +36,10 @@ main:focus{outline:none}*{box-sizing:border-box}body{margin:0;color:#192d48;font
 <path fill="#94bdf7" d="M113 166L270 260L424 166V323Q424 339 408 339H129Q113 339 113 323Z"/><path d="M113 166L270 260L118 333Q113 329 113 323Z" fill="#abceff"/>
 <path d="M117 333L251 241Q268 230 285 241L420 333Q416 339 408 339H129Q122 339 117 333" fill="url(#face)" stroke="#cfe5ff" stroke-width="1.5"/></g>
 <path fill="#ffbf6a" d="M97 44Q98 60 112 61Q98 63 97 78Q95 63 82 61Q95 60 97 44M463 290Q465 302 475 303Q465 305 463 316Q461 305 451 303Q461 302 463 290"/><circle cx="404" cy="119" r="5" fill="#a5c3ff"/></svg></section>
-<section class="info"><h2>편지를 쓰면 어떤 도움이 될까요?</h2><div class="grid">
-<article><i></i><h3>마음에 남은 일을 글로 표현해요</h3><p>힘들었던 경험과 감정을 글로 쓴 연구들에서 우울·불안·스트레스가 평균적으로 조금 줄었습니다. 변화는 시간이 지나 나타나기도 했어요.</p><a target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/36536513/">표현적 글쓰기 연구 ↗</a></article>
-<article><i></i><h3>고마웠던 순간을 돌아봐요</h3><p>누가 어떤 도움을 주었고 내게 어떤 의미였는지 떠올려 보세요. 감사 편지와 일기 등 감사 활동을 다룬 연구에서 행복감이 평균적으로 조금 높아졌어요.</p><a target="_blank" rel="noopener" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12280877/">감사 활동 연구 ↗</a></article>
-<article><i></i><h3>마음이 벅차면 잠시 멈춰요</h3><p>쓰는 동안 감정이 더 힘들어질 수도 있어요. 그럴 땐 멈추거나 주제를 바꾸세요. 괴로움이 계속되면 전문가와 상의하세요. 이 활동은 치료를 대신하지 않아요.</p><a target="_blank" rel="noopener" href="https://www.guilford.com/excerpts/pennebaker.pdf#page=14">글쓰기 주의점 ↗</a></article>
+<section class="info" id="reading"><h2>편지를 쓰면 어떤 도움이 될까요?</h2><div class="grid">
+<article><i></i><h3>마음에 남은 일을 글로 표현해요</h3><p>힘들었던 경험과 감정을 글로 쓴 연구들에서 우울·불안·스트레스가 평균적으로 조금 줄었습니다. 변화는 시간이 지나 나타나기도 했어요.</p><a href="?guide=writing">표현적 글쓰기 연구 해설 →</a></article>
+<article><i></i><h3>고마웠던 순간을 돌아봐요</h3><p>누가 어떤 도움을 주었고 내게 어떤 의미였는지 떠올려 보세요. 감사 편지와 일기 등 감사 활동을 다룬 연구에서 행복감이 평균적으로 조금 높아졌어요.</p><a href="?guide=gratitude">감사 활동 연구 해설 →</a></article>
+<article><i></i><h3>마음이 벅차면 잠시 멈춰요</h3><p>쓰는 동안 감정이 더 힘들어질 수도 있어요. 그럴 땐 멈추거나 주제를 바꾸세요. 괴로움이 계속되면 전문가와 상의하세요. 이 활동은 치료를 대신하지 않아요.</p><a href="?guide=care">안전한 글쓰기 안내 →</a></article>
 </div></section></template>
 <script>
 'use strict'
@@ -47,7 +51,7 @@ let rec,dirty=false,key,salt,timer
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 function notice(t){clearTimeout(timer);$('msg').textContent=t;timer=setTimeout(()=>$('msg').textContent='',4000)}
 function show(html){main.innerHTML=html;window.scrollTo(0,0);main.focus({preventScroll:true})}
-function go(fn){if(fn===archive&&!key&&rec){unlock(()=>go(archive));return}if(dirty&&!confirm('저장하지 않은 변경 사항이 사라져요. 이 화면을 나갈까요?'))return;dirty=false;rec=null;fn()}
+function go(fn){clearGuide();if(fn===archive&&!key&&rec){unlock(()=>go(archive));return}if(dirty&&!confirm('저장하지 않은 변경 사항이 사라져요. 이 화면을 나갈까요?'))return;dirty=false;rec=null;fn()}
 window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=true}}
 function home(){show($('intro').innerHTML);$('privacy').insertAdjacentHTML('afterbegin',pad);main.querySelectorAll('i').forEach((el,i)=>el.outerHTML=icon(['M15 5L19 9M4 20L9 19L21 7L17 3L5 15ZM13 20H21','M12 21L3 12C-3 4 8 0 12 7C16 0 27 4 21 12Z','M21 12A9 9 0 1 1 3 12A9 9 0 1 1 21 12M10 9V15M14 9V15'][i]))}
 const fields=['to','subject','body','emotion','sense','physical']
@@ -186,5 +190,49 @@ $('restore').onclick=async e=>{let btn=e.target;btn.disabled=true;try{let x=JSON
 if(!Array.isArray(arr)||arr.some(r=>!fields.every(i=>typeof r[i]==='string')))throw Error()
 let all=await Promise.all(arr.map(async r=>{let id=crypto.randomUUID();return [await seal({...r,id}),id]}));if(!modal.open||btn!==$('restore'))return;await query(s=>{for(let pair of all)s.add(...pair)});modal.close();await list();notice(arr.length+'통을 복원했어요.')}catch{$('error').textContent='백업 파일과 비밀번호를 확인하세요.';btn.disabled=false}}}
 }
-home()
+const notes={
+writing:{
+label:'표현적 글쓰기',color:'#295fbb',tint:'#eff5ff',title:'다 썼는데도 마음이 무겁다면?',lead:'편지를 다 쓴 순간에 마음이 가벼워지지 않아도 괜찮아요. 글을 쓴 직후와 시간이 흐른 뒤의 느낌은 다를 수 있습니다.',
+source:'Lin Guo · 2023',journal:'British Journal of Clinical Psychology, 62(1), 272–297',paper:'The delayed, durable effect of expressive writing on depression, anxiety and stress: A meta-analytic review of studies with long-term follow-ups',url:'https://pubmed.ncbi.nlm.nih.gov/36536513/',link:'논문 초록',doi:'10.1111/bjc.12408',
+numbers:[['31건','무작위 대조 연구'],['4,012명','전체 참여자']],effect:'−0.12',interval:'−0.21 ~ −0.04',
+heading:'시간이 지난 뒤에 관찰된 변화',body:'표현적 글쓰기는 겪은 일과 그때의 생각, 감정을 함께 적는 활동입니다. 연구자는 글을 쓴 뒤 일정 시간이 지나 참여자들을 다시 조사한 연구를 모았습니다. 비교 집단과 견주었을 때 글쓰기 집단의 우울·불안·스트레스 증상은 평균적으로 조금 줄었고, 그 차이는 시간이 지난 뒤에 드러났습니다.',
+limit:'이 연구는 주로 건강하거나 증상이 임상적 진단 기준에 이르지 않은 사람들을 대상으로 했습니다. 편지 한 통으로 누구나 같은 변화를 겪는다는 뜻은 아닙니다. 오늘 기록한 점수는 지금 상태를 알아차리는 데만 써 보세요.',
+practice:'한 장면에서 시작해 보세요',prompt:'그때 어떤 일이 있었나요? 그 순간 나에게 가장 필요했던 것은 무엇이었나요?',sample:'그날 내 이야기가 끝나기 전에 모두 자리에서 일어났어. 집으로 돌아가는 내내 서운했어. 내 말을 조금만 더 들어 주길 바랐나 봐.',end:'원본은 나만 읽어도 됩니다. 누군가에게 전하고 싶을 때는 사본에서 전할 말만 골라 보세요.'},
+gratitude:{
+label:'감사 활동',color:'#176f61',tint:'#eaf7f3',title:'어떤 순간이 고마웠나요?',lead:'큰 도움을 받은 날이 아니어도 좋아요. 누군가가 건넨 말 한마디나 나를 기다려 준 짧은 순간을 떠올려 보세요.',
+source:'Hyewon Choi 외 4인 · 2025',journal:'PNAS, 122(28), e2425193122',paper:'A meta-analysis of the effectiveness of gratitude interventions on well-being across cultures',url:'https://pmc.ncbi.nlm.nih.gov/articles/PMC12280877/',link:'논문 전문',doi:'10.1073/pnas.2425193122',
+numbers:[['28개국','연구 참여 국가'],['145편','분석한 논문'],['24,804명','전체 참여자']],effect:'+0.19',interval:'0.15 ~ 0.22',
+heading:'감사 활동을 한 사람들에게 생긴 변화',body:'연구진은 감사 편지 쓰기, 감사 일기 등 여러 활동을 살펴봤습니다. 비교 집단에 비해 감사 활동을 한 집단에서는 삶에 대한 만족감과 긍정적인 감정 등을 아우르는 심리적 안녕감이 평균적으로 조금 높아졌습니다.',
+limit:'효과의 크기는 나라와 활동에 따라 달랐습니다. 여러 감사 활동을 함께 분석한 결과이므로 이 수치를 편지 한 통의 효과로 해석하기는 어렵습니다. 서운함이 함께 남아 있다면 그 마음도 그대로 두세요.',
+practice:'행동과 그 의미를 한 문장씩 적어 보세요',prompt:'그 사람이 구체적으로 무엇을 해 주었나요? 덕분에 내 하루가 어떻게 달라졌나요?',sample:'발표를 앞두고 말이 자꾸 꼬일 때 네가 옆에 앉아 끝까지 들어 줬지. 덕분에 한 번 더 연습할 용기가 났어. 그날 내게 시간을 내 줘서 고마워.',end:'편지 쓰기에서 ‘감사’를 선택하면 이와 비슷한 질문을 다시 볼 수 있어요. 편지를 보낼지는 나중에 정해도 됩니다.'},
+care:{
+label:'글쓰기 주의점',color:'#96501b',tint:'#fff5e9',title:'어디까지 쓸지는 내가 정해요',lead:'마음이 벅차면 문장 한가운데서 멈춰도 됩니다. 오늘 꺼내고 싶지 않은 이야기는 남겨 두세요.',
+source:'James W. Pennebaker · Joshua M. Smyth',journal:'Guilford Press · 제3판, 26쪽',paper:'Opening Up by Writing It Down: How Expressive Writing Improves Health and Eases Emotional Pain',url:'https://www.guilford.com/excerpts/pennebaker.pdf?t=1#page=14',link:'출판사 발췌문 PDF',
+heading:'쓰는 도중에 괴로움이 커진다면',body:'저자들은 힘들었던 일을 적은 뒤 한동안 슬픔을 느끼는 사람도 있다고 설명합니다. 쓰고 있는 주제가 감당하기 어려울 만큼 괴롭다면 글쓰기를 멈추거나 주제를 바꾸라고 권합니다.',
+limit:'지금은 그 일을 자세히 다루지 않아도 됩니다. 시작하기 전이라면 오늘 편안하게 떠올릴 수 있는 장면을 골라도 좋아요.',
+steps:[['손을 잠시 쉬어요','화면에서 시선을 떼고 주변을 둘러보세요. 발바닥이 바닥에 닿는 느낌을 가만히 살펴보세요.'],['다음 행동을 골라요','잠시 걷거나 물을 마셔도 좋습니다. 더 쓰고 싶다면 오늘 있었던 평범한 일로 주제를 바꿔 보세요.'],['보내는 결정은 미뤄요','마음이 격해져 있다면 편지함에 보관해 두세요. 24시간 뒤나 3일 뒤에 다시 읽도록 표시할 수 있어요.']],
+practice:'오늘은 여기까지 써도 좋아요',prompt:'지금 나를 조금 더 편안하게 해 줄 일은 무엇인가요?',sample:'오늘은 여기까지 쓸게. 지금은 창문을 열고 바람을 좀 쐬고 싶어. 이 이야기를 다시 꺼낼지는 그때 가서 정할래.',end:'괴로움이 계속되거나 일상생활이 어렵다면 혼자 견디지 말고 정신건강 전문가에게 도움을 요청하세요. 이 글쓰기 활동은 상담이나 치료를 대신하지 않습니다.'}}
+const guideKey=new URLSearchParams(location.search).get('guide')
+const defaultTitle=document.title
+function clearGuide(){if(new URLSearchParams(location.search).has('guide')){history.replaceState(null,'',location.pathname);document.title=defaultTitle}}
+function readNote(id){
+const data=notes[id],ids=Object.keys(notes),i=ids.indexOf(id),next=ids[(i+1)%3]
+document.title=data.label+' · 마음편지'
+
+const stats=data.numbers?'<div class="numbers">'+data.numbers.map(([n,s])=>'<div><b>'+n+'</b><small>'+s+'</small></div>').join('')+'</div>':''
+const detail=data.effect?`<details><summary>연구 수치가 궁금하다면</summary><p>여러 연구의 결과를 하나로 종합하는 방법을 메타분석이라고 합니다. 이 연구에서 비교 집단과의 평균 차이를 표준화한 값은 <b>Hedges’ g = ${data.effect}</b>였습니다. 95% 신뢰구간은 ${data.interval}입니다.</p><p>${i===0?'음수는 증상이 줄어든 방향을':'양수는 안녕감이 높아진 방향을'} 나타냅니다. 평균 차이는 작았으며, 이 값은 마음편지의 0~10점 척도와 단위가 다릅니다.</p></details>`:`<h2>마음편지에서 잠시 쉬어 가는 법</h2><ol>${data.steps.map(([a,b])=>'<li><b>'+a+'</b><p>'+b+'</p></li>').join('')}</ol>`
+show(`<section class="reading" style="--ink:${data.color};--wash:${data.tint}">
+<div class="row"><a href="./#reading">← 세 가지 글로 돌아가기</a><small>마음편지 읽을거리　0${i+1} / 03</small></div>
+<div class="cover"><div class="rubric"><span id="noteMark"></span>${data.label}　·　${data.effect?'연구 해설':'안내서 해설'}</div>
+<h1>${data.title}</h1><p>${data.lead}</p></div>
+<section class="prose"><h2>${data.heading}</h2>${stats}<p>${data.body}</p><p>${data.limit}</p>${detail}
+<aside><small>마음편지 연습</small><h2>${data.practice}</h2><p>${data.prompt}</p><blockquote><small>편지 예시</small>${data.sample}</blockquote></aside>
+<p>${data.end}</p>
+<div class="row endnote"><button class="primary" onclick="go(start)">편지 쓰기 시작하기　→</button><a href="?guide=${next}">다음 글　${notes[next].label} →</a></div>
+<section class="citation"><h2>참고 문헌</h2><b>${data.source}</b><p lang="en">${data.paper}</p><small>${data.journal}</small>
+<div class="actions"><a target="_blank" rel="noopener noreferrer" href="${data.url}">${data.link} 보기 ↗</a>${data.doi?'<a target="_blank" rel="noopener noreferrer" href="https://doi.org/'+data.doi+'">DOI '+data.doi+' ↗</a>':''}</div></section></section></section>`)
+$('noteMark').innerHTML=icon(['M15 5L19 9M4 20L9 19L21 7L17 3L5 15ZM13 20H21','M12 21L3 12C-3 4 8 0 12 7C16 0 27 4 21 12Z','M21 12A9 9 0 1 1 3 12A9 9 0 1 1 21 12M10 9V15M14 9V15'][i])
+}
+if(Object.hasOwn(notes,guideKey))readNote(guideKey)
+else{home();if(location.hash==='#reading')$('reading').scrollIntoView()}
 </script></body></html>
